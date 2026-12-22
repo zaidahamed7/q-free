@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --color-page: #edf1f0;
+  --color-card: #ffffff;
+  --color-ink: #0f2533;
+  --color-ink-soft: #4b5f6b;
+  --color-line: #c8d3d1;
+  --color-act: #0b6e69;
+  --color-act-dark: #08524e;
+  --color-amber: #f4b000;
+  --color-amber-tint: #fff4d1;
+  --color-miss: #c2321f;
+  --color-board: #0b1c2c;
+  --color-board-line: #1d3347;
+}
+
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+  line-height: 1.55;
+}
+
+/* Condensed, heavy numerals for ticket numbers and headlines */
+.num {
+  font-variation-settings: "wdth" 72;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+}
+.cond { font-variation-settings: "wdth" 82; }
+
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
+
+.perf { border-top: 2px dashed var(--color-line); }
+
+/* Board digits glow faintly, like an LED token display */
+.led { color: var(--color-amber); text-shadow: 0 0 18px rgb(244 176 0 / 0.35); }
+
+@keyframes flash-in { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: none; } }
+.flash-in { animation: flash-in 320ms ease-out; }
+@keyframes ring { 0%, 100% { box-shadow: 0 0 0 0 rgb(244 176 0 / 0.55); } 50% { box-shadow: 0 0 0 14px rgb(244 176 0 / 0); } }
+.ring { animation: ring 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.live-dot { animation: blink 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-in, .ring, .live-dot { animation: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
