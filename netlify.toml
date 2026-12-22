@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The website is the Vite + React app in q-free/frontend.
+# `publish` is relative to `base`.
+# `npm ci` is part of the command because deploys run through the Netlify CLI
+# don't install dependencies first, which left `vite` missing.
+[build]
+  base = "q-free/frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+# Vite 7 needs Node 20.19+ or 22.12+; 22 matches the project's Dockerfile.
+[build.environment]
+  NODE_VERSION = "22"
